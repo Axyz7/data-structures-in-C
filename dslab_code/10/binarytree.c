@@ -126,6 +126,25 @@ void preorderInterative(node *root) {
   }
 }
 
+void preorderIterative_v2(node *root) {
+  stack s;
+  stackInit(&s);
+  node *curr = root;
+
+  while (curr != NULL || !stackEmpty(&s)) {
+    // Drill LEFT, but PROCESS BEFORE pushing
+    while (curr != NULL) {
+      printf("%d ", curr->data); // ← PROCESS before going left
+      stackPush(&s, curr);       //   (in inorder, we process AFTER popping)
+      curr = curr->left;
+    }
+
+    // Pop and go RIGHT
+    curr = stackPop(&s);
+    curr = curr->right;
+  }
+}
+
 // postorder
 
 void postorderTraversal(node *root) {
@@ -156,6 +175,42 @@ void postorderIterative(node *root) {
   }
   while (!stackEmpty(&s2)) {
     printf("%d ", stackPop(&s2)->data);
+  }
+}
+
+void postorderOneStack(node *root) {
+  if (root == NULL)
+    return;
+
+  stack s;
+  stackInit(&s);
+  node *curr = root;
+  node *lastProcessed = NULL;
+
+  while (curr != NULL || !stackEmpty(&s)) {
+
+    // 1. Drill LEFT
+    while (curr != NULL) {
+      stackPush(&s, curr);
+      curr = curr->left;
+    }
+
+    // 2. Peek at the top
+    node *top = stackPeek(&s);
+
+    // 3. Decision point:
+    //    If right child exists AND hasn't been processed yet
+    //    → go right (don't pop yet!)
+    if (top->right != NULL && top->right != lastProcessed) {
+      curr = top->right; // explore right subtree
+    }
+    // Otherwise: both children done (or don't exist)
+    //    → process this node
+    else {
+      printf("%d ", top->data);
+      lastProcessed = stackPop(&s); // mark as processed
+      // curr stays NULL, so we'll peek at next stack top
+    }
   }
 }
 

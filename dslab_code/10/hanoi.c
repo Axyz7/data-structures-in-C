@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int movecount = 1;
+int movecount;
 
 void towerOfHanoi(int n, char start, char aux, char dest) {
   if (n == 1) {
