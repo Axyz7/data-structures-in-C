@@ -68,8 +68,7 @@ void insert(struct Queue* q, int data) {
         return;
     }
     // Calculate new rear and assign data
-    q->rear = (q->rear + 1) ;
-    q->items[q->rear] = data; 
+    q->items[++q->rear] = data; 
     q->size++; // Increment state
     
     printf("Inserted %d\n", data);
@@ -82,7 +81,7 @@ void delete(struct Queue* q) {
     }
     // Capture data before moving the front pointer
     int deletedData = q->items[q->front];
-    q->front = (q->front + 1) ;
+    q->front++ ;
     q->size--; // Decrement state
     
     printf("Deleted %d\n", deletedData);

@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#define MAX 100 // Optimization: Use macros for magic numbers
+#define MAX 100 
 
 int arr[MAX];
 int top = -1;

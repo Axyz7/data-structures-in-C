@@ -1,11 +1,62 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+#define max 10
 
 typedef struct node {
   int data;
   struct node *left;
   struct node *right;
 } node;
+
+typedef struct {
+  node *arr[max];
+  int top;
+} stack;
+
+typedef struct {
+  node *arr[max];
+  int front, rear;
+} queue;
+
+// stack
+
+bool stackEmpty(stack *stack) { return stack->top == -1; }
+void stackInit(stack *stack) { stack->top = -1; }
+void stackPush(stack *stack, node *node) {
+  if (stack->top == max - 1) {
+    exit(-1);
+  }
+  stack->arr[++(stack->top)] = node;
+}
+node *stackPop(stack *stack) {
+  if (stack->top == -1) {
+    return NULL;
+  }
+  return stack->arr[stack->top--];
+}
+node *stackPeek(stack *stack) { return stack->arr[stack->top]; }
+
+// queue
+
+void queueInit(queue *queue) {
+  queue->front = 0;
+  queue->rear = -1;
+}
+bool queueEmpty(queue *queue) { return queue->rear == -1; }
+void queueEnque(queue *queue, node *node) {
+  if (queue->rear == queue->front + 1 ||
+      (queue->front == 0 && queue->rear == max)) {
+    exit(-1);
+  }
+  queue->rear = (queue->rear + 1) % max;
+  queue->arr[++queue->rear] = node;
+}
+node *queueDeque(queue *queue) { return queue->arr[queue->front++]; }
+int queueSize(queue *queue) { return queue->rear - queue->front + 1; }
+
+// tree
 
 node *createNode(int data) {
   node *newNode = (node *)malloc(sizeof(node));
@@ -17,6 +68,8 @@ node *createNode(int data) {
   return newNode;
 }
 
+// inorder
+
 void inorderTraversal(node *root) {
   if (root) {
     inorderTraversal(root->left);
@@ -24,6 +77,27 @@ void inorderTraversal(node *root) {
     inorderTraversal(root->right);
   }
 }
+
+void inorderIterative(node *root) {
+  if (!root) {
+    return;
+  }
+  stack s;
+  stackInit(&s);
+  node *cur = root;
+  stackPush(&s, root);
+  while (cur && !stackEmpty(&s)) {
+    while (cur) {
+      stackPush(&s, cur);
+      cur = cur->left;
+    }
+    cur = stackPop(&s);
+    printf("%d ", cur->data);
+    cur = cur->right;
+  }
+}
+
+// preorder
 
 void preorderTraversal(node *root) {
   if (root) {
@@ -33,11 +107,55 @@ void preorderTraversal(node *root) {
   }
 }
 
+void preorderInterative(node *root) {
+  if (!root) {
+    return;
+  }
+  stack s;
+  stackInit(&s);
+  stackPush(&s, root);
+  while (!stackEmpty(&s)) {
+    node *temp = stackPop(&s);
+    printf("%d ", temp->data);
+    if (temp->right) {
+      stackPush(&s, temp->right);
+    }
+    if (temp->left) {
+      stackPush(&s, temp->left);
+    }
+  }
+}
+
+// postorder
+
 void postorderTraversal(node *root) {
   if (root) {
     postorderTraversal(root->left);
     postorderTraversal(root->right);
     printf("%d ", root->data);
+  }
+}
+
+void postorderIterative(node *root) {
+  if (!root) {
+    return;
+  }
+  stack s1, s2;
+  stackInit(&s1);
+  stackInit(&s2);
+  stackPush(&s1, root);
+  while (!stackEmpty(&s1)) {
+    node *n = stackPop(&s1);
+    stackPush(&s2, n);
+    if (n->left) {
+      stackPush(&s2, n->left);
+    }
+    if (n->right) {
+      stackPush(&s2, n->right);
+    }
+  }
+  while (!stackEmpty(&s2)) {
+    printf("%d ", stackPop(&s2)->data);
   }
 }
 

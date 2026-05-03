@@ -1,21 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// 1. Define the DLL Node
 typedef struct node {
     int data;
     struct node* prev;
     struct node* next;
 } node;
 
-// 2. Encapsulate the List State
 typedef struct {
     node* head;
     node* tail;
     int length;
 } DoublyLinkedList;
 
-// Initialize an empty list
 DoublyLinkedList* createList() {
     DoublyLinkedList* list = (DoublyLinkedList*)malloc(sizeof(DoublyLinkedList));
     if (!list) exit(1);
@@ -25,7 +22,6 @@ DoublyLinkedList* createList() {
     return list;
 }
 
-// Helper to create a new node
 node* createNode(int data) {
     node* newNode = (node*)malloc(sizeof(node));
     if (!newNode) exit(1);
@@ -49,8 +45,6 @@ node* getNodeAt(DoublyLinkedList* list, int position) {
     }
     return temp;
 }
-
-// --- INSERTION OPERATIONS ---
 
 void insertAtBeginning(DoublyLinkedList* list, int data) {
     node* newNode = createNode(data);
@@ -146,8 +140,6 @@ void deleteFromPosition(DoublyLinkedList* list, int position) {
     free(nodeToDelete);
     list->length--;
 }
-
-// --- DISPLAY & REVERSE OPERATIONS ---
 
 void displayForward(DoublyLinkedList* list) {
     if (list->length == 0) { printf("List is empty.\n"); return; }
