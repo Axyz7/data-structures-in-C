@@ -1,0 +1,23 @@
+BasedOnStyle: LLVM
+
+# --- K&R CORE ---
+# Braces on the same line for high information density.
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: Never
+IndentWidth: 4
+
+# --- POINTER FIX (STRICT) ---
+# This forces the * to the left and stops clang from "guessing"
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# --- LOGICAL ALIGNMENT ---
+# Keeps your assignments and declarations in neat columns
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+
+# --- CLEANING THE NOISE ---
+ColumnLimit: 100
+SortIncludes: true
+MaxEmptyLinesToKeep: 1
+SpaceBeforeParens: ControlStatements
