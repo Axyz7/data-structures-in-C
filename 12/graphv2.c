@@ -11,8 +11,8 @@ typedef struct Node {
 
 typedef struct Graph {
   int numVertices;
-  int adjMatrix[MAX][MAX]; // Adjacency Matrix
-  Node *adjLists[MAX];     // Adjacency List
+  int adjMatrix[MAX][MAX]; 
+  Node *adjLists[MAX];     
 } Graph;
 
 int queue[MAX];
@@ -94,11 +94,11 @@ void removeEdge(Graph *graph, int src, int dest) {
     int d = (i == 0) ? dest : src;
     Node *temp = graph->adjLists[s], *prev = NULL;
 
-    while (temp != NULL && temp->vertex != d) {
+    while (temp && temp->vertex != d) {
       prev = temp;
       temp = temp->next;
     }
-    if (temp != NULL) {
+    if (temp) {
       if (prev == NULL)
         graph->adjLists[s] = temp->next;
       else

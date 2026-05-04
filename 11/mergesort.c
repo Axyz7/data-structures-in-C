@@ -1,40 +1,52 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void mergeSortRec(int arr[], int temp[], int left, int right) {
-  if (left >= right)
-    return;
+void merge(int arr[], int left, int mid, int right) {
 
-  int mid = left + (right - left) / 2;
+  int leftSize = mid - left + 1;
+  int rightSize = right - mid;
 
-  mergeSortRec(arr, temp, left, mid);
-  mergeSortRec(arr, temp, mid + 1, right);
+  // Temporary arrays (could also use one temp of size right-left+1)
+  int *L = (int *)malloc(leftSize * sizeof(int));
+  int *R = (int *)malloc(rightSize * sizeof(int));
 
-  // Merge directly into the temp array
-  int i = left, j = mid + 1, k = left;
-  while (i <= mid && j <= right)
-    temp[k++] = (arr[i] <= arr[j]) ? arr[i++] : arr[j++];
+  // Copy data to temp arrays
+  for (int i = 0; i < leftSize; i++)
+    L[i] = arr[left + i];
+  for (int j = 0; j < rightSize; j++)
+    R[j] = arr[mid + 1 + j];
 
-  // Sweep up any remaining elements
-  while (i <= mid)
-    temp[k++] = arr[i++];
-  while (j <= right)
-    temp[k++] = arr[j++];
+  int i = 0, j = 0;
+  int k = left; // k = position in original array
 
-  // Copy the sorted segment back to the original array=
-  for (i = left; i <= right; i++)
-    arr[i] = temp[i];
+  // MERGE: always pick the smaller element
+  while (i < leftSize && j < rightSize) {
+    if (L[i] <= R[j]) { // <= keeps it STABLE (equal elements keep order)
+      arr[k++] = L[i++];
+    } else {
+      arr[k++] = R[j++];
+    }
+  }
+
+  // Copy remaining elements (only ONE of these loops will execute)
+  while (i < leftSize)
+    arr[k++] = L[i++];
+  while (j < rightSize)
+    arr[k++] = R[j++];
+
+  free(L);
+  free(R);
 }
 
-// Allocates memory exactly ONCE
-void mergeSort(int arr[], int size) {
-  int *temp = (int *)malloc(size * sizeof(int));
-  if (!temp)
-    return;
+void mergeSort(int arr[], int left, int right) {
+  if (left >= right)
+    return; // base case: 1 element = sorted
 
-  mergeSortRec(arr, temp, 0, size - 1);
+  int mid = left + (right - left) / 2; 
 
-  free(temp);
+  mergeSort(arr, left, mid);      // sort left half
+  mergeSort(arr, mid + 1, right); // sort right half
+  merge(arr, left, mid, right);   // merge sorted halves
 }
 
 int main() {

@@ -59,8 +59,7 @@ node *insert(node *root, int data) {
   return root;
 }
 
-node *minVal(node *Node) // find inorder successor
-{
+node *minVal(node *Node) { //inorder successor
   node *current = Node;
   while (current && current->left)
     current = current->left;

@@ -46,11 +46,9 @@ void queueInit(queue *queue) {
 }
 bool queueEmpty(queue *queue) { return queue->rear == -1; }
 void queueEnque(queue *queue, node *node) {
-  if (queue->rear == queue->front + 1 ||
-      (queue->front == 0 && queue->rear == max)) {
+  if (queue->rear == max) {
     exit(-1);
   }
-  queue->rear = (queue->rear + 1) % max;
   queue->arr[++queue->rear] = node;
 }
 node *queueDeque(queue *queue) { return queue->arr[queue->front++]; }
@@ -187,7 +185,7 @@ void postorderOneStack(node *root) {
   node *curr = root;
   node *lastProcessed = NULL;
 
-  while (curr != NULL || !stackEmpty(&s)) {
+  while (curr || !stackEmpty(&s)) {
 
     // 1. Drill LEFT
     while (curr != NULL) {
@@ -210,6 +208,28 @@ void postorderOneStack(node *root) {
       printf("%d ", top->data);
       lastProcessed = stackPop(&s); // mark as processed
       // curr stays NULL, so we'll peek at next stack top
+    }
+  }
+}
+
+// level order
+
+void levelorder(node *root) {
+  if (!root) {
+    return;
+  }
+  queue q;
+  queueInit(&q);
+  queueEnque(&q, root);
+  while (!queueEmpty(&q)) {
+    node *temp = queueDeque(&q);
+    printf("%d ", temp->data);
+
+    if (temp->left) {
+      queueEnque(&q, temp->left);
+    }
+    if (temp->right) {
+      queueEnque(&q, temp->right);
     }
   }
 }
